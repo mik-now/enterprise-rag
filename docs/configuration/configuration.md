@@ -91,7 +91,7 @@ See [models.md](models.md).
 | `vector_databases_vector_dims` | `768` | Auto-detected; override if detection fails |
 | `vector_databases_milvus_storage_size` | `25Gi` | Milvus PVC size |
 
-Backends: **milvus** (default; standalone, purpose-built vector search), **redis-cluster** (production, 1M+ vectors, HA, scalable), **mssql** (SQL Server; RBAC unsupported; EULA prompt on deploy).
+Backends: **milvus** (default; standalone, purpose-built vector search), **redis-cluster** (production, 1M+ vectors, HA, scalable), **mssql** (SQL Server; RBAC unsupported; EULA prompt on deploy). redis-cluster and mssql need a license acceptance on deploy, see [Vector store licenses](#vector-store-licenses).
 
 Storage defaults: redis-cluster 8Gi per node (set `vector_databases_stores.redis-cluster.persistence.size` in `config.chatbot.yaml`), milvus 25Gi (`vector_databases_milvus_storage_size`), mssql 10Gi (`deployment/components/vector_databases/values.yaml`). Vector store needs more storage than file storage (text + embeddings).
 
@@ -116,13 +116,21 @@ kubectl exec -n vdb vdb-redis-cluster-0 -- redis-cli -a $REDIS_PASSWORD MODULE L
 
 A single Microsoft SQL Server Express Edition instance from Microsoft's official images. Express has feature and capacity limits (for example, 10 GB per database). Metrics are on port `4000`. Grafana dashboard: **VectorDB / Microsoft SQL Server**.
 
-You're responsible for accepting Microsoft's licensing terms (https://www.microsoft.com/en-us/useterms). With `mssql`, `install chatbot` stops and asks:
+You're responsible for accepting Microsoft's licensing terms (https://www.microsoft.com/en-us/useterms). See [Vector store licenses](#vector-store-licenses). `edp_rbac_enabled: true` with `mssql` fails the pre-run check: the connector can't filter results per user.
+
+### Vector store licenses
+
+`redis-cluster` (Redis 8: RSALv2 / SSPLv1 / AGPLv3, https://redis.io/legal/licenses/) and `mssql` need you to accept their license. `install chatbot` stops and asks, for example:
 
 ```text
-Do you accept the Microsoft SQL Server 2025 Express Edition EULA? [Y/N]
+Do you accept the Microsoft SQL Server 2025 EULA? [Y/N]
 ```
 
-Type `Y` and press ENTER. The install aborts unless you accept. To accept without the prompt, for example in automation, set `MSSQL_ACCEPT_EULA=Y` in the installer's environment.
+Type `Y` and press ENTER. The install aborts unless you accept. To answer without the prompt, for example in automation, set the store's variable in the installer's environment: `MSSQL_ACCEPT_EULA=Y` or `REDIS_ACCEPT_LICENSE=Y`. Any other value declines. `milvus` (Apache-2.0) needs no acceptance.
+
+### Changing the vector store
+
+The installer refuses to switch the store of an existing install, because the new store starts empty. Environments that never set `vector_databases_vector_store` were on `redis-cluster`, the old default: set `vector_databases_vector_store: "redis-cluster"` to keep it, or uninstall chatbot first to start on Milvus.
 
 ### Adding a vector database
 
