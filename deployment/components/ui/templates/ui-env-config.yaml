@@ -23,7 +23,7 @@ data:
       "S3_SEND_BEARER_TOKEN": {{ (.Values.extraUiConfigVars.useBearerTokenAuth | default "false" | toString | lower) | quote }},
       {{- end }}
       "ERAG_VERSION": {{ .Chart.AppVersion | quote }},
-      "PIPELINE": {{ .Values.type | quote }},
+      "PIPELINE": {{ .Values.extraUiConfigVars.pipelineName | default .Values.type | quote }},
       "MAINTENANCE_MODE": {{ (.Values.extraUiConfigVars.chatMaintenanceMode | default "false" | toString | lower) | quote }},
       "MAINTENANCE_MODE_REASON": {{ .Values.extraUiConfigVars.chatMaintenanceReason | default "" | quote }},
       "NER_ENABLED": {{ (.Values.extraUiConfigVars.nerEnabled | default "false" | lower) | quote }},

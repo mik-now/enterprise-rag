@@ -25,6 +25,8 @@ extraUiConfigVars:
   grafanaPathPrefix: "{{ telemetry_path_prefix }}"
 {% endif %}
   keycloakAdminPanelDomainName: "{{ chattool_keycloak_domain_name }}"
+  # Fingerprint scope must match the GMConnector name, not the UI type (audioqna).
+  pipelineName: "{{ pipeline_type }}"
   s3DomainName: "{{ edp_minio_api_domain_name }}"
 {% if edp_s3_path_prefix is defined %}
   s3PathPrefix: "{{ edp_s3_path_prefix }}"
