@@ -81,5 +81,5 @@ images:
   init-container:
     repository: "docker.io/intel"
     image: "chatbot-toolkit-init-container"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always

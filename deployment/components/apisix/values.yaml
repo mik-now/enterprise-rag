@@ -73,7 +73,7 @@ apisix:
     user: "" # Empty for disabled auth, security handled by Istio mTLS
   extraInitContainers:
     - name: wait-for-etcd
-      image: alpine/curl
+      image: alpine/curl:8.23.0
       imagePullPolicy: IfNotPresent
       securityContext:
         allowPrivilegeEscalation: false

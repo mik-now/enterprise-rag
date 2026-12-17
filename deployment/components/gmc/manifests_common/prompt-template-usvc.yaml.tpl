@@ -72,7 +72,7 @@ spec:
       {{ if .Values.chat_history.enabled }}
       initContainers:
         - name: wait-for-svc
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           env:

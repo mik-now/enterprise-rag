@@ -65,7 +65,7 @@ spec:
         - name: {{ include "fingerprint.fullname" . }}
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: {{ .Values.image.fingerprint.repository }}/{{ .Values.image.fingerprint.name }}:{{ .Values.image.fingerprint.tag }}
+          image: {{ .Values.image.fingerprint.repository }}/{{ .Values.image.fingerprint.name }}:{{ .Values.image.fingerprint.tag | default .Chart.AppVersion }}
           imagePullPolicy: {{ .Values.image.fingerprint.pullPolicy }}
           env:
             - name: SYSTEM_FINGERPRINT_POSTGRES_HOST

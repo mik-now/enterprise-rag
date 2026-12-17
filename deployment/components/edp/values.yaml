@@ -220,7 +220,7 @@ celery:
   nameOverride: "edp-celery"
   name: "chatbot-toolkit-enhanced-dataprep"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   config:
     concurrency: "6"
@@ -401,7 +401,7 @@ flower:
   nameOverride: "edp-flower"
   name: "chatbot-toolkit-enhanced-dataprep"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   command: "celery -A tasks.celery flower"
   environment:
@@ -616,7 +616,7 @@ backend:
   nameOverride: "edp-backend"
   name: "chatbot-toolkit-enhanced-dataprep"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   resources:
@@ -631,7 +631,7 @@ textExtractor:
   nameOverride: "edp-text-extractor"
   name: "chatbot-toolkit-text-extractor"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   # A part takes up to ~400 s (100 pages of a large PDF), and celery doesn't retry a part whose
@@ -690,7 +690,7 @@ textCompression:
   nameOverride: "edp-text-compression"
   name: "chatbot-toolkit-text-compression"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   environment:
@@ -712,7 +712,7 @@ textSplitter:
   nameOverride: "edp-text-splitter"
   name: "chatbot-toolkit-text-splitter"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   environment:
@@ -739,7 +739,7 @@ dpguard:
   nameOverride: "edp-dpguard"
   name: "chatbot-toolkit-dpguard"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   config:
@@ -769,7 +769,7 @@ embedding:
   nameOverride: "edp-embedding"
   name: "chatbot-toolkit-embedding"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   replicas: 1
   resources:
@@ -784,7 +784,7 @@ ingestion:
   nameOverride: "edp-ingestion"
   name: "chatbot-toolkit-ingestion"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   config:
     eragLoggerLevel: "INFO" # "DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"
     embedding_model_name: *embedding_model_name # catalog name, e.g. "nomic-embed"
@@ -839,7 +839,7 @@ awsSqs:
   nameOverride: "edp-aws"
   name: "chatbot-toolkit-enhanced-dataprep"
   repository: "docker.io/intel"
-  tag: latest
+  tag: ""
   pullPolicy: Always
   command: "python sqs.py"
   replicas: 1

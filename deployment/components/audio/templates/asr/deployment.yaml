@@ -33,7 +33,7 @@ spec:
         - name: wait-for-vllm-asr
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           imagePullPolicy: {{ .Values.asr.image.pullPolicy }}
           env:
             - name: ASR_MODEL_SERVER_ENDPOINT
@@ -57,7 +57,7 @@ spec:
         - name: {{ include "audio.asr.fullname" . }}
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: {{ .Values.asr.image.repository }}/{{ .Values.asr.image.name }}:{{ .Values.asr.image.tag }}
+          image: {{ .Values.asr.image.repository }}/{{ .Values.asr.image.name }}:{{ .Values.asr.image.tag | default .Chart.AppVersion }}
           imagePullPolicy: {{ .Values.asr.image.pullPolicy }}
           envFrom:
             - configMapRef:

@@ -49,7 +49,7 @@ apisix:
         - {name: apisix-conf, mountPath: /seed/conf}
         - {name: apisix-logs, mountPath: /seed/logs}
     - name: wait-for-etcd
-      image: alpine/curl
+      image: alpine/curl:8.23.0
       imagePullPolicy: IfNotPresent
       securityContext:
         allowPrivilegeEscalation: false

@@ -29,7 +29,7 @@ spec:
         - name: wait-for-backend
           securityContext:
              {{- toYaml .Values.securityContext | nindent 12 }}
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           env:
             - name: BACKEND_ENDPOINT
               value: "edp-backend:5000"

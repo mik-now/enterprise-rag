@@ -33,7 +33,7 @@ spec:
         - name: wait-for-tts-model-server
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           imagePullPolicy: {{ .Values.tts.image.pullPolicy }}
           env:
             - name: TTS_MODEL_SERVER_ENDPOINT
@@ -57,7 +57,7 @@ spec:
         - name: {{ include "audio.tts.fullname" . }}
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: {{ .Values.tts.image.repository }}/{{ .Values.tts.image.name }}:{{ .Values.tts.image.tag }}
+          image: {{ .Values.tts.image.repository }}/{{ .Values.tts.image.name }}:{{ .Values.tts.image.tag | default .Chart.AppVersion }}
           imagePullPolicy: {{ .Values.tts.image.pullPolicy }}
           envFrom:
             - configMapRef:

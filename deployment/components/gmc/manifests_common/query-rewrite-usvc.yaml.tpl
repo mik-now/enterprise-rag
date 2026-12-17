@@ -70,7 +70,7 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       initContainers:
         - name: wait-for-llm-service
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           command:
@@ -88,7 +88,7 @@ spec:
                 fi;
       {{ if .Values.chat_history.enabled }}
         - name: wait-for-chat-history
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           env:

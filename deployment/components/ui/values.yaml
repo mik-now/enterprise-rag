@@ -49,7 +49,7 @@ image:
     repository: "docker.io/intel"
     name: chatbot-toolkit-chatqna-conversation-ui
     pullPolicy: Always
-    tag: "latest"
+    tag: ""
 
 imagePullSecrets: []
 

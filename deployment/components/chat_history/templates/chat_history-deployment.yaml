@@ -87,7 +87,7 @@ spec:
         - name: {{ include "chat-history.fullname" . }}
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: {{ .Values.image.chat_history.repository }}/{{ .Values.image.chat_history.name }}:{{ .Values.image.chat_history.tag }}
+          image: {{ .Values.image.chat_history.repository }}/{{ .Values.image.chat_history.name }}:{{ .Values.image.chat_history.tag | default .Chart.AppVersion }}
           imagePullPolicy: {{ .Values.image.chat_history.pullPolicy }}
           env:
             # legacy MONGO_* envs still used in chat-history-svc

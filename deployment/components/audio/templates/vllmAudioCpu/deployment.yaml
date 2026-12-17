@@ -33,7 +33,7 @@ spec:
         - name: {{ include "audio.vllmAudioCpu.fullname" . }}
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: {{ .Values.vllmAudioCpu.image.repository }}/{{ .Values.vllmAudioCpu.image.name }}:{{ .Values.vllmAudioCpu.image.tag }}
+          image: {{ .Values.vllmAudioCpu.image.repository }}/{{ .Values.vllmAudioCpu.image.name }}:{{ .Values.vllmAudioCpu.image.tag | default .Chart.AppVersion }}
           imagePullPolicy: {{ .Values.vllmAudioCpu.image.pullPolicy }}
           env:
           {{- if .Values.hfToken }}

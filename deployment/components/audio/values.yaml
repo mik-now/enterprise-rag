@@ -20,7 +20,7 @@ asr:
   image:
     name: "chatbot-toolkit-asr"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
 
   service:
@@ -60,7 +60,7 @@ vllmAudioCpu:
   image:
     name: "chatbot-toolkit-vllm-audio"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
 
   service:
@@ -86,7 +86,7 @@ tts:
   image:
     name: "chatbot-toolkit-tts"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
 
   service:
@@ -119,7 +119,7 @@ ttsFastapiModelServer:
   image:
     name: "chatbot-toolkit-tts-fastapi-model-server"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
 
   service:
@@ -141,7 +141,7 @@ namespaceStatusWatcher:
   image:
     name: "chatbot-toolkit-namespace-status-watcher"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
   resources:
     requests:

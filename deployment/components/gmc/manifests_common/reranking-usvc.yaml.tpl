@@ -67,7 +67,7 @@ spec:
       serviceAccountName: reranking-usvc
       initContainers:
         - name: wait-for-reranking-model
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

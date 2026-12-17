@@ -91,7 +91,7 @@ Usage: {{ include "rag-utils.image" (list "init-container" .) }}
 {{- $filename := index . 0 -}}
 {{- $context := index . 1 -}}
 {{- $imageConfig := index $context.Values.images $filename -}}
-{{- printf "%s/%s:%s" $imageConfig.repository $imageConfig.image $imageConfig.tag -}}
+{{- printf "%s/%s:%s" $imageConfig.repository $imageConfig.image ($imageConfig.tag | default $context.Chart.AppVersion) -}}
 {{- end -}}
 
 {{/*

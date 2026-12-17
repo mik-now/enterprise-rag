@@ -1,6 +1,6 @@
 {{- define "milvus_init_container" -}}
 - name: wait-for-milvus
-  image: alpine/curl
+  image: alpine/curl:8.23.0
   imagePullPolicy: IfNotPresent
   securityContext:
     allowPrivilegeEscalation: false

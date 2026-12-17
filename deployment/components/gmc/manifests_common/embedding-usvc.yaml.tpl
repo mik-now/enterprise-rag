@@ -67,7 +67,7 @@ spec:
       serviceAccountName: embedding-usvc
       initContainers:
         - name: wait-for-embedding
-          image: alpine/curl
+          image: alpine/curl:8.23.0
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

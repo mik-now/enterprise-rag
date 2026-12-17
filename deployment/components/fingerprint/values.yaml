@@ -10,7 +10,7 @@ image:
   fingerprint:
     name: "chatbot-toolkit-system-fingerprint"
     repository: "docker.io/intel"
-    tag: "latest"
+    tag: ""
     pullPolicy: Always
 
 service:
