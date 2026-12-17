@@ -67,7 +67,7 @@ spec:
       serviceAccountName: text-splitter
       initContainers:
         - name: wait-for-embedding-svc
-          image: alpine/curl:8.23.0
+          image: "{{ .Values.helperImages.curl.repository }}:{{ .Values.helperImages.curl.tag }}"
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:

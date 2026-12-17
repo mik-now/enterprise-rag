@@ -35,7 +35,7 @@ spec:
         - name: wait-for-postgresql
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: postgres:17-alpine
+          image: "{{ .Values.helperImages.postgres.repository }}:{{ .Values.helperImages.postgres.tag }}"
           imagePullPolicy: {{ .Values.image.chat_history.pullPolicy }}
           env:
             - name: PGHOST
@@ -67,7 +67,7 @@ spec:
         - name: wait-for-ferretdb
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: busybox:1.35
+          image: "{{ .Values.helperImages.busybox.repository }}:{{ .Values.helperImages.busybox.tag }}"
           imagePullPolicy: {{ .Values.image.chat_history.pullPolicy }}
           env:
             - name: FERRETDB_HOST

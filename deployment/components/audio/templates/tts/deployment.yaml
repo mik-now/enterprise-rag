@@ -33,7 +33,7 @@ spec:
         - name: wait-for-tts-model-server
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: alpine/curl:8.23.0
+          image: "{{ .Values.helperImages.curl.repository }}:{{ .Values.helperImages.curl.tag }}"
           imagePullPolicy: {{ .Values.tts.image.pullPolicy }}
           env:
             - name: TTS_MODEL_SERVER_ENDPOINT

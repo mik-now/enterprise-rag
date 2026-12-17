@@ -33,7 +33,7 @@ spec:
         - name: wait-for-postgresql
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: postgres:16-alpine
+          image: "{{ .Values.postgresql.image.repository }}:{{ .Values.postgresql.image.tag }}"
           imagePullPolicy: {{ .Values.celery.pullPolicy }}
           env:
             - name: DATABASE_HOST
@@ -67,7 +67,7 @@ spec:
         - name: wait-for-redis
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: redis:alpine
+          image: "{{ .Values.helperImages.redis.repository }}:{{ .Values.helperImages.redis.tag }}"
           imagePullPolicy: {{ .Values.celery.pullPolicy }}
           env:
             - name: REDIS_URL

@@ -298,3 +298,15 @@ monitoring:
 # What makes the HPAs with hpa_enabled: prometheus-adapter, or keda, which has no
 # rules for the guards (only the EDP text extractor scales then).
 hpaProvider: prometheus-adapter
+
+# Third-party images used by init and sidecar containers.
+helperImages:
+  curl:
+    repository: "alpine/curl"
+    tag: "8.23.0"
+  postgres:
+    repository: "postgres"
+    tag: "18.7-alpine"
+  redis:
+    repository: "redis"
+    tag: "8.6.10-alpine"

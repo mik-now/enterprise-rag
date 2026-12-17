@@ -1,6 +1,6 @@
 {{- define "postgresql_init_container" -}}
 - name: wait-for-postgres
-  image: postgres:18.0-alpine
+  image: "{{ .Values.helperImages.postgres.repository }}:{{ .Values.helperImages.postgres.tag }}"
   imagePullPolicy: IfNotPresent
   securityContext:
     allowPrivilegeEscalation: false

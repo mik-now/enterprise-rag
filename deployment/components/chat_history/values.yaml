@@ -101,3 +101,12 @@ apisix:
 # ServiceMonitor for Prometheus (discovered by core observability stack)
 monitoring:
   enabled: true
+
+# Third-party images used by init and sidecar containers.
+helperImages:
+  busybox:
+    repository: "busybox"
+    tag: "1.38.0"
+  postgres:
+    repository: "postgres"
+    tag: "17.12-alpine"

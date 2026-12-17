@@ -24,7 +24,7 @@ postgresql:
   fullnameOverride: "fingerprint-postgresql"
   image:
     repository: postgres
-    tag: "16-alpine"
+    tag: "16.16-alpine"
     pullPolicy: IfNotPresent
   auth:
     username: "fingerprint"
@@ -116,3 +116,4 @@ apisix:
 # ServiceMonitor for Prometheus (discovered by core observability stack)
 monitoring:
   enabled: true
+

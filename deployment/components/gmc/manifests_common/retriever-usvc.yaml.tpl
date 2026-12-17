@@ -75,7 +75,7 @@ spec:
           {{- include "milvus_init_container" . | nindent 8 }}
         {{- end }}
         - name: wait-for-ner-service
-          image: alpine/curl:8.23.0
+          image: "{{ .Values.helperImages.curl.repository }}:{{ .Values.helperImages.curl.tag }}"
           envFrom:
             - configMapRef:
                 name: retriever-usvc-config

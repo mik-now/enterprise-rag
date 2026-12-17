@@ -69,7 +69,7 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       initContainers:
         - name: wait-for-model-server
-          image: alpine/curl:8.23.0
+          image: "{{ .Values.helperImages.curl.repository }}:{{ .Values.helperImages.curl.tag }}"
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
           envFrom:

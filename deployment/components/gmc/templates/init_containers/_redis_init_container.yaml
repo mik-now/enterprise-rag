@@ -1,6 +1,6 @@
 {{- define "redis_init_container" -}}
 - name: wait-for-redis
-  image: redis:alpine
+  image: "{{ .Values.helperImages.redis.repository }}:{{ .Values.helperImages.redis.tag }}"
   imagePullPolicy: IfNotPresent
   securityContext:
     allowPrivilegeEscalation: false

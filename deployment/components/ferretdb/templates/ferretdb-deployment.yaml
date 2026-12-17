@@ -79,7 +79,7 @@ spec:
         emptyDir: {}
       initContainers:
       - name: build-ferretdb-url
-        image: "busybox:1.36"
+        image: "{{ .Values.helperImages.busybox.repository }}:{{ .Values.helperImages.busybox.tag }}"
         imagePullPolicy: IfNotPresent
         securityContext:
           {{- toYaml .Values.containerSecurityContext | nindent 10 }}

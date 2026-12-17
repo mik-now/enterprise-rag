@@ -185,7 +185,7 @@ postgresql:
   fullnameOverride: "edp-postgresql"
   image:
     repository: postgres
-    tag: "16-alpine"
+    tag: "16.16-alpine"
     pullPolicy: IfNotPresent
   auth:
     username: "edp" # cannot refence secret
@@ -969,3 +969,15 @@ apisix:
 
 monitoring:
   enabled: true
+
+# Third-party images used by init and sidecar containers.
+helperImages:
+  curl:
+    repository: "alpine/curl"
+    tag: "8.23.0"
+  postgres:
+    repository: "postgres"
+    tag: "18.7-alpine"
+  redis:
+    repository: "redis"
+    tag: "8.6.10-alpine"

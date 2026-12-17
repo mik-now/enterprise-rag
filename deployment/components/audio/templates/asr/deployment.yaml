@@ -33,7 +33,7 @@ spec:
         - name: wait-for-vllm-asr
           securityContext:
             {{- toYaml .Values.containerSecurityContext | nindent 12 }}
-          image: alpine/curl:8.23.0
+          image: "{{ .Values.helperImages.curl.repository }}:{{ .Values.helperImages.curl.tag }}"
           imagePullPolicy: {{ .Values.asr.image.pullPolicy }}
           env:
             - name: ASR_MODEL_SERVER_ENDPOINT

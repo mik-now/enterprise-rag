@@ -33,7 +33,7 @@ spec:
         - name: wait-for-redis
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: redis:alpine
+          image: "{{ .Values.helperImages.redis.repository }}:{{ .Values.helperImages.redis.tag }}"
           imagePullPolicy: {{ .Values.flower.pullPolicy }}
           env:
             - name: REDIS_URL

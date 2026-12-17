@@ -218,3 +218,9 @@ apisix:
 
 monitoring:
   enabled: true
+
+# Third-party images used by init and sidecar containers.
+helperImages:
+  curl:
+    repository: "alpine/curl"
+    tag: "8.23.0"
