@@ -156,8 +156,9 @@ Helper for adding environment variables
 
 {{- define "manifest.image" -}}
 {{- $filename := index . 0 -}}
-{{- $values := index . 1 -}}
-{{- printf "%s/%s:%s" (index $values "images" $filename "repository") (index $values "images" $filename "image") (index $values "images" $filename "tag") -}}
+{{- $context := index . 1 -}}
+{{- $image := index $context.Values "images" $filename -}}
+{{- printf "%s/%s:%s" $image.repository $image.image ($image.tag | default $context.Chart.AppVersion) -}}
 {{- end -}}
 
 {{/*
@@ -197,7 +198,7 @@ Usage: {{ include "manifest.balloons.initContainer" . }}
 {{- define "manifest.balloons.initContainer" -}}
 {{- if .Values.balloons.enabled }}
 - name: wait-for-balloons
-  image: {{ include "manifest.image" (list "init-container" .Values) }}
+  image: {{ include "manifest.image" (list "init-container" .) }}
   securityContext:
     allowPrivilegeEscalation: false
     capabilities:

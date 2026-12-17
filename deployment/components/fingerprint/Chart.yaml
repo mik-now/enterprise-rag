@@ -6,7 +6,7 @@ name: fingerprint
 description: System fingerprint Helm chart
 type: application
 version: 0.2.0
-appVersion: "3.0.0"
+appVersion: "v3.1.0"
 
 dependencies:
   - name: postgresql

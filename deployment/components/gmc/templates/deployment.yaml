@@ -67,7 +67,7 @@ spec:
         - name: {{ .Chart.Name }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
-          image: {{ include "manifest.image" (list "gmcManager" .Values) | quote }}
+          image: {{ include "manifest.image" (list "gmcManager" .) | quote }}
           imagePullPolicy: {{ .Values.images.gmcManager.pullPolicy }}
           env:
           - name: NAMESPACE

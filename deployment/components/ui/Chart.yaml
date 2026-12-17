@@ -6,4 +6,4 @@ name: erag-chatqna-ui
 description: Helm chart for UI component of Intel® Chatbot Toolkit ChatQnA
 type: application
 version: 1.0.6
-appVersion: "3.0.0"
+appVersion: "v3.1.0"

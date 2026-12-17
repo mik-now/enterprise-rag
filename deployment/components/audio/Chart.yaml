@@ -6,4 +6,4 @@ name: audio
 description: Audio processing services (ASR, TTS, etc.) Helm chart
 type: application
 version: 0.1.3
-appVersion: "3.0.0"
+appVersion: "v3.1.0"

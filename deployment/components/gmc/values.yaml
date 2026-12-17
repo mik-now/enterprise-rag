@@ -101,7 +101,7 @@ fingerprint:
     sslmode: "prefer"
 
 # Common tag & repository for all images. Override if needed for specific images.
-common_tag: &tag "latest"
+common_tag: &tag ""
 common_registry: &repo "docker.io/intel"
 
 # Catalog names (models.yaml -> name): what KServe serves the model as, and what

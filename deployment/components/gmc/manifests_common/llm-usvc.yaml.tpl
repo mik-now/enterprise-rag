@@ -132,7 +132,7 @@ spec:
               drop:
               - ALL
             readOnlyRootFilesystem: true
-          image: {{ include "manifest.image" (list .filename .Values) }}
+          image: {{ include "manifest.image" (list .filename .) }}
           imagePullPolicy: {{ toYaml (index .Values "images" .filename "pullPolicy" | default "Always") }}
           ports:
             - name: llm-usvc

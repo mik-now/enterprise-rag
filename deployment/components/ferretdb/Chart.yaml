@@ -11,6 +11,6 @@ description: >-
 type: application
 
 version: 0.1.9
-appVersion: "3.0.0"
+appVersion: "v3.1.0"
 annotations:
   dependency-only: "true"

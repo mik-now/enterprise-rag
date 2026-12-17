@@ -6,7 +6,7 @@ name: chat-history
 description: Chat History Helm chart
 type: application
 version: 0.1.6
-appVersion: "3.0.0"
+appVersion: "v3.1.0"
 
 dependencies:
   - name: ferretdb

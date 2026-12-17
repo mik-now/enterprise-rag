@@ -6,6 +6,6 @@ name: postgresql
 description: A simple PostgreSQL Helm chart for Chatbot Toolkit components
 type: application
 version: 0.1.6
-appVersion: "3.0.0"
+appVersion: "v3.1.0"
 annotations:
   dependency-only: "true"

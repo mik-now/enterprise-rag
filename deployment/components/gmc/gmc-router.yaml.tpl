@@ -50,7 +50,7 @@ spec:
       containers:
       - name: router-server
         {{- $image := "gmcRouter" }}
-        image: {{ include "manifest.image" (list $image .Values) }}
+        image: {{ include "manifest.image" (list $image .) }}
         imagePullPolicy: {{ toYaml (index .Values "images" $image "pullPolicy" | default "Always") }}
         securityContext:
             {{- toYaml .Values.securityContext | nindent 10 }}
